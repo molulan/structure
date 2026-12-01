@@ -18,6 +18,8 @@ npm run verify     # the required pre-merge gate: typecheck + lint + unit + comp
 
 Frontend verification workflow (screenshots, seeded dev data, the Playwright MCP fallback): see `web/CLAUDE.md`.
 
+Repository tooling is written in Rust in the `xtask` crate, run as `cargo xtask <task>`; with no task it lists them. It checks the repository rather than shipping in the app, so no product crate depends on it.
+
 ### Test harnesses mirror, never reconstruct
 
 A test or dev harness mounts the real thing inside the app's own wrappers, never a hand-built approximation of them — a copy that drifts reports on code that no longer exists, and it misleads in both directions: a green harness hiding a broken app, or a broken harness blamed on the app. Where there is no shared wrapper to reuse, extract one; the harness needing it is a finding about the code, not a licence to duplicate. Drift is the harness case of the principle below: prefer a structure that cannot diverge over a check that notices divergence afterwards.

@@ -21,7 +21,7 @@ fi
 staged=$(git diff --cached --name-only)
 rust=false
 web=false
-if grep -qE '^(structure-[^/]+/|Cargo\.(toml|lock)$)' <<<"$staged"; then rust=true; fi
+if grep -qE '^(structure-[^/]+/|xtask/|Cargo\.(toml|lock)$)' <<<"$staged"; then rust=true; fi
 if grep -q '^web/' <<<"$staged"; then web=true; fi
 
 if ! $rust && ! $web; then

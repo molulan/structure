@@ -14,7 +14,7 @@ approves them, so the story a PR reviewer reads is the one that was planned.
 ## What the review checks
 
 - The rules in the `plan-commits` skill
-  (`.claude/skills/plan-commits/SKILL.md`).
+  (`.agents/skills/plan-commits/SKILL.md`).
 - The commit-message rules in CLAUDE.md's Git section.
 - The commits match the approved plan, or the approved re-plan.
 - `scripts/check-commits origin/main` passes: every commit is green.
